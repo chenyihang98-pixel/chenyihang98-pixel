@@ -68,7 +68,7 @@
 - **研究背景**　津波で生じる渦は、船舶や沿岸の施設に被害を与えることがあります。しかし、従来の渦度に基づく手法では流速の大きい領域が強調されるため、狭い海峡や沿岸部の小さな渦を捉えにくいという課題があります。
 - **内容**　大阪湾の海洋シミュレーションデータを対象に、速度ベクトルを正規化して向きの変化だけに着目し、主成分分析（PCA）で渦の強さを求める手法を提案しました。南海トラフ地震を想定した津波のデータに適用し、正規化しない場合には見えにくかった海峡や浅い海域の渦を可視化できることを確認しました。
 - **使用技術**　Python / NumPy / PCA / SPBR
-- **論文**　Visualization of Vortex Distribution Near Osaka Bay Based on Normalized Velocity Vectors
+- **論文**　[Visualization of Vortex Distribution Near Osaka Bay Based on Normalized Velocity Vectors](https://drive.google.com/file/d/1AmPktaKRS72pKphK9mitxr7aWvoUdMOW/view)
 - **発表**　JSST 2025（2025年9月、青森、口頭発表、筆頭著者）· [大会プログラム](https://jsst-conf.jp/2025/wp-content/uploads/2025/09/Final_Program_v7.pdf#page=6)
 
 <br>
