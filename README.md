@@ -57,7 +57,7 @@
      公開されているAgent Skillsの仕様に沿って開発し、Claude CodeとCodexのどちらにも導入できるようにしました。
   4. **異なるLLMを用いた動作検証**<br>
      ClaudeとGPTを用いて、日本語・英語・中国語のサンプル文書をそれぞれWebページに変換し、生成結果を比較しました。サイト名や目次の見出しにはモデルによる違いが見られた一方で、いずれの言語でも記事の本文が一致することを確認しました。
-- **成果**　MIT Licenseで公開しており、Claude CodeとCodexのどちらにも導入して利用できます。自分でも、技術記事の中国語版7本を1ページにまとめた閲覧サイトの生成に利用しています。また、日本語・英語・中国語の3言語で、ClaudeとGPTがそれぞれ生成したデモサイトを公開しています。
+- **成果**　MIT Licenseで公開しており、Claude CodeとCodexのどちらにも導入して利用できます。自分でも、まとまった量の資料を読むときに利用しています。たとえば、LLMの基礎を解説した技術記事の中国語版7本を1ページの閲覧サイトにまとめたほか、企業11社について調べた情報を、会社ごとに整理した1つのサイトにまとめています。目次と全文検索で必要な箇所をすぐに確認できるため、短い時間で全体を把握できます。また、日本語・英語・中国語の3言語で、ClaudeとGPTがそれぞれ生成したデモサイトを公開しています。
 - **リンク**　[agent-skills](https://github.com/chenyihang98-pixel/agent-skills) · [doc2site](https://github.com/chenyihang98-pixel/agent-skills/blob/main/plugins/doc2site/README.ja.md)
 - **デモ**　Qiitaで公開しているLLMの解説記事7本を入力として、doc2siteで生成した閲覧サイトです。
   - [LLM アプリケーション開発の基礎（Claudeで生成）](https://chenyihang98-pixel.github.io/agent-skills/doc2site/ja/claude/)
