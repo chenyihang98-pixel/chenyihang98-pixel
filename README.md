@@ -44,17 +44,24 @@
 
 ### AIエージェント向けスキルの開発
 
-- **プロジェクト名**　[agent-skills](https://github.com/chenyihang98-pixel/agent-skills)
-- **使用技術**　Agent Skills（SKILL.md）/ Python / HTML / JavaScript
-- **概要**　AIエージェントで繰り返し使えるスキルを制作し、このリポジトリにまとめています。現在はdoc2siteを公開しており、今後も用途に応じてスキルを追加・更新していきます。
-- **内容**　doc2siteは、PDF、Word、Markdown、またはチャットに貼り付けたテキストから、オフラインで開ける1ページの閲覧サイトを生成するスキルです。主な特徴は以下のとおりです。
-  - **設計の背景**：文書をWebページにまとめる作業をエージェントに任せると、原文が書き換わったり、実行するたびに結果が変わったりすることがあります。そこで、エージェントに任せる範囲と、プログラムで確実に処理する範囲を分けました。
-  - **ページの機能**：見出しから生成した目次、全文検索、キーワードジャンプ、数式の表示に対応。
-  - **生成のしくみ**：エージェントは入力内容を「文書パッケージ」に整理するところまでを担当し、ページはスクリプトがパッケージを検証したうえで生成。同じパッケージからは常に同じページが生成されます。
-  - **原文との照合**：本文を書き換えずにページ化する設計です。Markdownまたはプレーンテキストの入力では、スクリプトが原文との一致を文字単位で検証し、差異があれば生成を中止します。PDFとWordはエージェントが読み取るため、この照合の対象外です。
-  - **多言語対応**：画面の表記は日本語・英語・中国語の3言語に対応。
-- **成果**　AnthropicとOpenAIが公開している仕様に沿って作成し、Claude CodeとCodexのどちらにも導入できる形で、MIT Licenseで公開しました。日本語・英語・中国語のサンプル文書を2種類のモデルで変換し、生成後の本文が原文と一致することを確認しました。
-- **リンク**　[GitHub Repository](https://github.com/chenyihang98-pixel/agent-skills) · [doc2siteの紹介](https://github.com/chenyihang98-pixel/agent-skills/blob/main/plugins/doc2site/README.ja.md) · デモ：[Claude](https://chenyihang98-pixel.github.io/agent-skills/doc2site/ja/claude/) / [GPT](https://chenyihang98-pixel.github.io/agent-skills/doc2site/ja/gpt/)
+- **プロジェクト名**　[agent-skills](https://github.com/chenyihang98-pixel/agent-skills)（自作のAIエージェント向けスキルをまとめたリポジトリです。ここでは、最初に開発・公開したスキル「doc2site」を紹介します。）
+- **使用技術**　Agent Skills（SKILL.md）/ Python / HTML / CSS / JavaScript / Markdown / JSON
+- **開発の目的・きっかけ**　学習内容の復習や振り返りのために、自分の文書を閲覧用のWebページにまとめる作業をAIエージェントに依頼してきました。しかし、そのたびに一から指示を出し、求める仕上がりになるまで修正を繰り返す必要がありました。そこで、作業の手順や工夫をスキルとしてまとめ、エージェントが再利用できるようにすることで、指示の手間を減らし、生成結果の品質を安定させたいと考えました。
+- **内容**　AIエージェント向けの自作スキルをまとめるリポジトリ「agent-skills」を作成し、最初のスキルとして「doc2site」を開発しました。doc2siteは、PDF、Word、Markdown、またはチャットに貼り付けたテキストを、原文を維持しながら、オフラインで閲覧できる1ページのWebサイトに変換するスキルです。目次の自動生成、全文検索、キーワードによる関連箇所へのジャンプ、数式の表示などに対応しており、複数の資料をまとめて閲覧・検索できます。<br>
+  **特に取り組んだ点**
+  1. **エージェントとスクリプトの役割分担**<br>
+     文書の構成整理やキーワードの選定はエージェントに任せ、Webページの生成はPythonスクリプトで行う設計にしました。同じ構成データからは常に同じページを生成できます。
+  2. **原文との照合**<br>
+     エージェントによる意図しない文章の変更や省略を防ぐため、Markdownやテキストファイルでは、整理後の文章を原文と照合し、内容や順序に差異があれば生成を中止する仕組みを実装しました。
+  3. **公開仕様への準拠**<br>
+     公開されているAgent Skillsの仕様に沿って開発し、Claude CodeとCodexのどちらにも導入できるようにしました。
+  4. **異なるLLMを用いた動作検証**<br>
+     ClaudeとGPTを用いて、日本語・英語・中国語のサンプル文書をそれぞれWebページに変換し、生成結果を比較しました。サイト名や目次の見出しにはモデルによる違いが見られた一方で、いずれの言語でも記事の本文が一致することを確認しました。
+- **成果**　MIT Licenseで公開しており、Claude CodeとCodexのどちらにも導入して利用できます。自分でも、技術記事の中国語版7本を1ページにまとめた閲覧サイトの生成に利用しています。また、日本語・英語・中国語の3言語で、ClaudeとGPTがそれぞれ生成したデモサイトを公開しています。
+- **リンク**　[agent-skills](https://github.com/chenyihang98-pixel/agent-skills) · [doc2site](https://github.com/chenyihang98-pixel/agent-skills/blob/main/plugins/doc2site/README.ja.md)
+- **デモ**　Qiitaで公開しているLLMの解説記事7本を入力として、doc2siteで生成した閲覧サイトです。
+  - [LLM アプリケーション開発の基礎（Claudeで生成）](https://chenyihang98-pixel.github.io/agent-skills/doc2site/ja/claude/)
+  - [LLM と周辺技術（GPTで生成）](https://chenyihang98-pixel.github.io/agent-skills/doc2site/ja/gpt/)
 
 <br>
 
